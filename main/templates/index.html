@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="{% url "adduser" %}">Додати людину</a>
+    <a href="{% url "fullage" %}">Старше 18 років</a>
+    {% for user in person %}
+    <h5>{{user.name}}</h5>
+    <h6>{{user.age}}</h6>
+    <a href="{% url "detail" user.id %}">Інформація</a>
+    <a href="{% url "updateUser" user.id %}">Оновити</a>
+    <a href="{% url "delUser" user.id %}">Видалити</a>
+    {% endfor %}
+</body>
+</html>
+
+
